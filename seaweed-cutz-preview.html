@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seaweed Cutz — Professional Lawn Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a1410;--ink-2:#0f1c17;--ink-3:#15261f;--paper:#f4f1e8;--paper-warm:#ebe6d6;--lime:#c5ff3d;--lime-deep:#9ee01c;--grass:#2d7a3e;--grass-deep:#1a5028;--line:rgba(244,241,232,.12);--line-ink:rgba(10,20,16,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',sans-serif;background:var(--ink);color:var(--paper);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.page{display:none}
+.page.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,20,16,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);cursor:pointer}
+.nav-brand-mark{width:36px;height:36px;background:var(--lime);border-radius:8px;display:grid;place-items:center;color:var(--ink);font-weight:800;font-size:18px;transform:rotate(-4deg);transition:transform .3s}
+.nav-brand:hover .nav-brand-mark{transform:rotate(4deg) scale(1.05)}
+.nav-brand-text{font-weight:800;font-size:18px;letter-spacing:-0.02em}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{color:var(--paper);text-decoration:none;font-weight:500;font-size:15px;position:relative;padding:6px 0;transition:color .2s;cursor:pointer}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--lime);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--lime)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{background:var(--lime);color:var(--ink);padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;font-family:inherit}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(197,255,61,.3)}
+.nav-toggle{display:none}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:none;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--lime);color:var(--ink)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(197,255,61,.35)}
+.btn-ghost{background:transparent;color:var(--paper);border:1.5px solid var(--paper)}
+.btn-ghost:hover{background:var(--paper);color:var(--ink)}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--ink-3);transform:translateY(-2px)}
+
+/* LAYOUT */
+main{padding-top:76px}
+.container{max-width:1280px;margin:0 auto;padding:0 32px}
+.container-narrow{max-width:880px;margin:0 auto;padding:0 32px}
+section{padding:100px 0}
+
+/* TYPE */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:20px}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--lime)}
+.section-paper .eyebrow{color:var(--grass-deep)}
+.section-paper .eyebrow::before{background:var(--grass-deep)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.95}
+.h-display{font-size:clamp(48px,9vw,140px);font-weight:800;letter-spacing:-.045em;line-height:.88}
+.h-section{font-size:clamp(40px,6vw,84px);font-weight:800;letter-spacing:-.04em;line-height:.92}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.accent{color:var(--lime);font-style:italic;font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em}
+
+/* HERO */
+.hero{position:relative;min-height:92vh;padding:120px 0 80px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(197,255,61,.08),transparent 50%),radial-gradient(circle at 10% 90%,rgba(45,122,62,.15),transparent 50%),var(--ink)}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 30%,transparent 75%)}
+.hero-inner{position:relative;z-index:1}
+.hero-sub{margin-top:32px;max-width:580px;font-size:19px;line-height:1.55;color:rgba(244,241,232,.75)}
+.hero-cta-row{margin-top:44px;display:flex;gap:16px;flex-wrap:wrap}
+.hero-meta{margin-top:60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;padding-top:40px;border-top:1px solid var(--line)}
+.hero-meta-item .num{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--lime);line-height:1}
+.hero-meta-item .lbl{margin-top:8px;font-size:13px;color:rgba(244,241,232,.6);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em}
+.price-badge{position:absolute;top:18%;right:4%;width:220px;height:220px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(-8deg);box-shadow:0 24px 60px rgba(197,255,61,.25);z-index:2;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-12px)}}
+.price-badge .small{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.price-badge .big{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:4px 0}
+.price-badge .med{font-size:16px;font-weight:700}
+@media (max-width:980px){.price-badge{display:none}}
+
+/* MARQUEE */
+.marquee{background:var(--lime);color:var(--ink);padding:18px 0;overflow:hidden;white-space:nowrap;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.marquee-track{display:inline-block;animation:marquee 28s linear infinite;font-weight:800;font-size:22px;letter-spacing:-.02em;text-transform:uppercase}
+.marquee-track span{margin:0 28px}
+.marquee-track .dot{color:var(--ink);opacity:.5}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTIONS */
+.section-paper{background:var(--paper);color:var(--ink)}
+.section-dark{background:var(--ink-2);color:var(--paper)}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:64px}
+@media (max-width:800px){.section-head{grid-template-columns:1fr;gap:24px}}
+.section-head .lead{font-size:18px;line-height:1.55;opacity:.75;max-width:460px}
+
+/* SERVICE CARDS */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line-ink);border:1px solid var(--line-ink);border-radius:24px;overflow:hidden}
+.section-dark .services-grid{background:var(--line);border-color:var(--line)}
+.service{background:var(--paper);padding:36px 32px;position:relative;transition:background .3s;cursor:default}
+.section-dark .service{background:var(--ink-2)}
+.service:hover{background:var(--lime);color:var(--ink)}
+.service-num{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.15em;opacity:.5}
+.service-icon{width:48px;height:48px;margin:16px 0 24px;display:grid;place-items:center;border:1.5px solid currentColor;border-radius:12px;font-size:22px}
+.service h3{font-size:26px;margin-bottom:12px}
+.service p{font-size:15px;line-height:1.55;opacity:.75}
+
+/* CTA STRIP */
+.cta-strip{background:var(--lime);color:var(--ink);padding:80px 0;position:relative;overflow:hidden}
+.cta-strip h2{font-size:clamp(36px,6vw,72px)}
+.cta-strip-inner{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+@media (max-width:800px){.cta-strip-inner{grid-template-columns:1fr}}
+.cta-strip-actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.phone-big{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink);transition:transform .2s}
+.phone-big:hover{transform:translateX(4px)}
+
+/* FOOTER */
+.footer{background:var(--ink);color:var(--paper);padding:80px 0 40px;border-top:1px solid var(--line)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+@media (max-width:800px){.footer-grid{grid-template-columns:1fr 1fr;gap:40px}}
+.footer h4{font-size:13px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.15em;opacity:.6;margin-bottom:18px;font-weight:500}
+.footer ul{list-style:none}
+.footer li{margin-bottom:10px}
+.footer a{color:var(--paper);text-decoration:none;opacity:.85;transition:color .2s,opacity .2s;cursor:pointer}
+.footer a:hover{color:var(--lime);opacity:1}
+.footer-tag{font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;margin-top:16px;opacity:.7;max-width:320px;line-height:1.4}
+.footer-bottom{padding-top:32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;opacity:.55;font-family:'JetBrains Mono',monospace}
+@media (max-width:600px){.footer-bottom{flex-direction:column;gap:8px}}
+
+/* MOBILE NAV */
+@media (max-width:800px){
+.nav{padding:14px 20px}
+.nav-toggle{display:grid;place-items:center;width:40px;height:40px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--paper);cursor:pointer;font-size:18px}
+.nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--ink-2);padding:24px 32px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-10px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto}
+.nav-cta{display:none}
+.container,.container-narrow{padding:0 20px}
+section{padding:70px 0}
+}
+
+/* PAGE HEADER */
+.page-header{padding:140px 0 80px;background:var(--ink);position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 90% 30%,rgba(197,255,61,.07),transparent 50%)}
+.page-header-inner{position:relative}
+.page-header h1{font-size:clamp(56px,10vw,130px);letter-spacing:-.045em}
+.page-header .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin-bottom:24px}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+@media (max-width:800px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.about-text p{font-size:18px;line-height:1.65;margin-bottom:24px;opacity:.85}
+.about-text p:first-child::first-letter{font-family:'Instrument Serif',serif;font-size:80px;float:left;line-height:.85;margin:6px 12px 0 -4px;color:var(--grass)}
+.values-list{list-style:none;border-top:1px solid var(--line)}
+.values-list li{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:60px 1fr;gap:24px;align-items:start}
+.values-list .num{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;opacity:.5;padding-top:4px}
+.values-list h3{font-size:24px;margin-bottom:6px}
+.values-list p{font-size:15px;line-height:1.55;opacity:.75}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:48px}}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;opacity:.7}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 16px;background:transparent;border:1.5px solid var(--line-ink);border-radius:10px;font-family:inherit;font-size:16px;color:var(--ink);transition:border-color .2s,background .2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--lime-deep);background:rgba(197,255,61,.04)}
+.form-group textarea{resize:vertical;min-height:130px;font-family:inherit}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:600px){.form-row{grid-template-columns:1fr}}
+.contact-info-card{background:var(--ink);color:var(--paper);padding:40px;border-radius:24px;position:relative;overflow:hidden}
+.contact-info-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--lime);border-radius:50%;opacity:.15;filter:blur(20px)}
+.contact-info-card h3{font-size:32px;margin-bottom:24px}
+.contact-info-item{padding:18px 0;border-top:1px solid var(--line);position:relative}
+.contact-info-item .label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.contact-info-item .val{font-size:20px;font-weight:600;text-decoration:none;color:var(--paper);display:block}
+.contact-info-item a.val:hover{color:var(--lime)}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media (max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:500px){.steps{grid-template-columns:1fr}}
+.step{padding:28px 24px;border:1px solid var(--line-ink);border-radius:16px;position:relative;background:rgba(255,255,255,.4)}
+.step .step-num{font-family:'Instrument Serif',serif;font-style:italic;font-size:56px;line-height:1;color:var(--grass);margin-bottom:12px}
+.step h4{font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.02em}
+.step p{font-size:14px;opacity:.7;line-height:1.55}
+
+/* TESTIMONIALS */
+.testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.testimonials{grid-template-columns:1fr}}
+.testimonial{padding:36px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,rgba(197,255,61,.04),transparent)}
+.testimonial .stars{color:var(--lime);font-size:16px;letter-spacing:2px;margin-bottom:16px}
+.testimonial p{font-family:'Instrument Serif',serif;font-size:22px;line-height:1.4;margin-bottom:24px}
+.testimonial .author{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.05em;opacity:.7}
+
+/* PRICE FEATURE CARD */
+.price-feature{background:var(--ink);color:var(--paper);border-radius:32px;padding:60px 48px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;overflow:hidden}
+@media (max-width:800px){.price-feature{grid-template-columns:1fr;padding:40px 28px;gap:40px}}
+.price-feature::before{content:'';position:absolute;top:-100px;right:-100px;width:340px;height:340px;background:var(--lime);border-radius:50%;opacity:.18;filter:blur(40px)}
+.price-feature > *{position:relative}
+.price-big{display:flex;align-items:flex-start;gap:8px;margin-bottom:20px}
+.price-big .dollar{font-size:32px;font-weight:700;margin-top:18px}
+.price-big .num{font-size:140px;font-weight:800;letter-spacing:-.05em;line-height:.85;color:var(--lime)}
+.price-big .per{font-size:18px;margin-top:16px;opacity:.7}
+@media (max-width:800px){.price-big .num{font-size:96px}}
+.price-feature ul{list-style:none}
+.price-feature ul li{padding:14px 0;border-top:1px solid var(--line);font-size:18px}
+.price-feature ul li:last-child{border-bottom:1px solid var(--line)}
+
+/* FAQ */
+.faq-item{padding:28px 0;border-top:1px solid var(--line)}
+.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;font-size:22px;font-weight:700;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{color:var(--lime);font-size:28px;font-weight:400;transition:transform .2s}
+.faq-item[open] summary span{transform:rotate(45deg)}
+.faq-item p{margin-top:16px;font-size:16px;line-height:1.6;opacity:.8}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.08s}
+.delay-2{transition-delay:.16s}
+.delay-3{transition-delay:.24s}
+.delay-4{transition-delay:.32s}
+
+/* ============= DOPAMINE ENHANCEMENTS ============= */
+/* button shine sweep */
+.btn{position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .6s}
+.btn-primary:hover::before{left:100%}
+.btn-primary:active{transform:translateY(0) scale(.97)}
+
+/* nav brand pulse ring on load */
+.nav-brand-mark{position:relative}
+.nav-brand-mark::after{content:'';position:absolute;inset:-4px;border-radius:12px;border:2px solid var(--lime);opacity:0;animation:pulseRing 2.4s ease-out infinite}
+@keyframes pulseRing{0%{opacity:.7;transform:scale(.9)}80%,100%{opacity:0;transform:scale(1.4)}}
+
+/* hero h1 gradient shift on accent */
+.accent{background:linear-gradient(120deg,var(--lime) 0%,#e7ff7a 50%,var(--lime) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:limeShift 4s ease-in-out infinite}
+@keyframes limeShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* number count tick */
+.hero-meta-item .num,.price-big .num{transition:transform .3s,text-shadow .3s}
+.hero-meta-item:hover .num{transform:scale(1.1) translateY(-4px);text-shadow:0 0 24px rgba(197,255,61,.5)}
+
+/* service card lift + glow */
+.service{transition:background .3s,transform .3s,box-shadow .3s}
+.service:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(197,255,61,.25);z-index:2}
+.service-icon{transition:transform .4s,background .3s}
+.service:hover .service-icon{transform:rotate(-12deg) scale(1.15);background:var(--ink);color:var(--lime);border-color:var(--ink)}
+
+/* testimonial tilt */
+.testimonial{transition:transform .4s,border-color .3s,background .4s}
+.testimonial:hover{transform:translateY(-6px) rotate(-.5deg);border-color:var(--lime);background:linear-gradient(135deg,rgba(197,255,61,.12),transparent)}
+
+/* step card hover */
+.step{transition:transform .3s,border-color .3s,background .3s}
+.step:hover{transform:translateY(-4px);border-color:var(--grass-deep);background:rgba(255,255,255,.7)}
+.step .step-num{transition:transform .4s,color .3s}
+.step:hover .step-num{transform:scale(1.15) rotate(-8deg);color:var(--lime-deep)}
+
+/* price badge upgraded */
+.price-badge{box-shadow:0 24px 60px rgba(197,255,61,.25),0 0 0 0 rgba(197,255,61,.5);animation:float 6s ease-in-out infinite,priceGlow 2.5s ease-in-out infinite}
+@keyframes priceGlow{0%,100%{box-shadow:0 24px 60px rgba(197,255,61,.25),0 0 0 0 rgba(197,255,61,.5)}50%{box-shadow:0 24px 60px rgba(197,255,61,.35),0 0 0 16px rgba(197,255,61,0)}}
+
+/* CTA strip diagonal stripes overlay */
+.cta-strip::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent 0,transparent 40px,rgba(10,20,16,.04) 40px,rgba(10,20,16,.04) 41px);pointer-events:none}
+
+/* phone-big subtle wiggle */
+.phone-big{position:relative;display:inline-block}
+.phone-big:hover{animation:phoneRing .6s ease-in-out}
+@keyframes phoneRing{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-8deg)}20%,40%{transform:rotate(8deg)}50%{transform:rotate(0)}}
+
+/* form field focus glow */
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{box-shadow:0 0 0 4px rgba(197,255,61,.15)}
+
+/* faq smooth open */
+.faq-item p{animation:faqIn .4s ease}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* marquee speed up on hover */
+.marquee:hover .marquee-track{animation-duration:14s}
+
+/* hero subtle parallax sparkles */
+.hero::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(197,255,61,.6) 0,transparent 1px),radial-gradient(circle at 70% 70%,rgba(197,255,61,.4) 0,transparent 1px),radial-gradient(circle at 40% 80%,rgba(197,255,61,.5) 0,transparent 1px),radial-gradient(circle at 85% 25%,rgba(197,255,61,.4) 0,transparent 1px),radial-gradient(circle at 15% 65%,rgba(197,255,61,.5) 0,transparent 1px);background-size:600px 600px;animation:sparkle 8s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes sparkle{0%,100%{opacity:.3;background-position:0 0}50%{opacity:.7;background-position:50px 50px}}
+
+/* page-header h1 letter reveal already via reveal */
+.page-header h1 .accent{display:inline-block}
+
+/* ============= NEW SECTIONS ============= */
+
+/* BEFORE / AFTER slider */
+.ba-slider{position:relative;width:100%;max-width:920px;margin:0 auto;aspect-ratio:16/9;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4);user-select:none;cursor:ew-resize}
+.ba-slider .ba-img{position:absolute;inset:0;background-size:cover;background-position:center}
+.ba-slider .ba-before{background:linear-gradient(135deg,#3d4530 0%,#5a6444 50%,#7a8a5a 100%)}
+.ba-slider .ba-before::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 30%,rgba(120,100,60,.5) 0,transparent 30%),radial-gradient(circle at 70% 60%,rgba(80,90,50,.6) 0,transparent 30%),radial-gradient(circle at 50% 80%,rgba(140,120,80,.4) 0,transparent 25%);mix-blend-mode:multiply}
+.ba-slider .ba-after{clip-path:inset(0 0 0 50%);background:linear-gradient(135deg,#2d7a3e 0%,#4a9c5a 50%,#7dc88a 100%)}
+.ba-slider .ba-after::after{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 24px,transparent 24px,transparent 48px);mix-blend-mode:overlay}
+.ba-slider .ba-handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--lime);transform:translateX(-50%);box-shadow:0 0 24px rgba(197,255,61,.8);z-index:3}
+.ba-slider .ba-handle::after{content:'⇄';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:var(--lime);color:var(--ink);border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ba-slider .ba-label{position:absolute;top:20px;padding:8px 16px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;z-index:2}
+.ba-slider .ba-label.before{left:20px;background:rgba(0,0,0,.6);color:var(--paper)}
+.ba-slider .ba-label.after{right:20px;background:var(--lime);color:var(--ink)}
+.ba-slider .ba-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--ink-2)}
+.stat-cell{padding:48px 32px;text-align:left;border-right:1px solid var(--line);position:relative;transition:background .3s}
+.stat-cell:last-child{border-right:none}
+.stat-cell:hover{background:var(--ink-3)}
+.stat-cell .num{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--lime);font-family:'Bricolage Grotesque'}
+.stat-cell .num .small{font-size:32px;vertical-align:top;margin-left:4px;opacity:.7}
+.stat-cell .lbl{margin-top:12px;font-size:14px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+.stat-cell .desc{margin-top:8px;font-size:14px;opacity:.6;line-height:1.5}
+@media (max-width:800px){.stat-cell{border-right:none;border-bottom:1px solid var(--line)}.stat-cell:last-child{border-bottom:none}.stat-cell .num{font-size:56px}}
+
+/* US vs THEM */
+.vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative}
+@media (max-width:800px){.vs-grid{grid-template-columns:1fr}}
+.vs-card{padding:40px 32px;border-radius:24px;position:relative}
+.vs-card.them{background:rgba(244,241,232,.05);border:1px solid var(--line)}
+.vs-card.us{background:var(--lime);color:var(--ink);transform:rotate(-1deg);box-shadow:0 24px 60px rgba(197,255,61,.2)}
+.vs-card.us::before{content:'YOU WANT THIS';position:absolute;top:-14px;right:24px;background:var(--ink);color:var(--lime);padding:6px 14px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;font-weight:700}
+.vs-card h3{font-size:28px;margin-bottom:20px;letter-spacing:-.03em}
+.vs-list{list-style:none}
+.vs-list li{padding:14px 0;font-size:16px;display:flex;align-items:flex-start;gap:12px;border-top:1px solid currentColor;border-color:rgba(0,0,0,.1)}
+.vs-card.them .vs-list li{border-color:var(--line);opacity:.65}
+.vs-list li:first-child{border-top:none}
+.vs-list .mark{flex-shrink:0;font-weight:800;font-size:18px;line-height:1.2}
+.vs-card.them .mark{color:#ff6b6b}
+.vs-card.us .mark{color:var(--ink)}
+
+/* GALLERY GRID */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:12px}
+@media (max-width:800px){.gallery{grid-template-columns:repeat(6,1fr);grid-auto-rows:90px}}
+.gallery-tile{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:transform .4s,box-shadow .4s}
+.gallery-tile:hover{transform:scale(1.03);box-shadow:0 16px 40px rgba(0,0,0,.4);z-index:2}
+.gallery-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.7));opacity:0;transition:opacity .3s}
+.gallery-tile:hover::after{opacity:1}
+.gallery-tile .tag{position:absolute;bottom:12px;left:12px;color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;z-index:1}
+.gallery-tile:hover .tag{opacity:1;transform:translateY(0)}
+.gallery-tile.t1{grid-column:span 6;grid-row:span 2;background:linear-gradient(135deg,#1a5028 0%,#2d7a3e 50%,#4a9c5a 100%)}
+.gallery-tile.t2{grid-column:span 3;grid-row:span 2;background:linear-gradient(135deg,#3d2f1f 0%,#6b5640 100%)}
+.gallery-tile.t3{grid-column:span 3;grid-row:span 1;background:linear-gradient(135deg,#7a8a5a 0%,#a8c47a 100%)}
+.gallery-tile.t4{grid-column:span 3;grid-row:span 1;background:linear-gradient(135deg,#2d7a3e 0%,#7dc88a 100%)}
+.gallery-tile.t5{grid-column:span 4;grid-row:span 2;background:linear-gradient(135deg,#5a6444 0%,#8a9c64 100%)}
+.gallery-tile.t6{grid-column:span 4;grid-row:span 1;background:linear-gradient(135deg,#1a5028 0%,#3d6f4a 100%)}
+.gallery-tile.t7{grid-column:span 4;grid-row:span 1;background:linear-gradient(135deg,#3d4530 0%,#7a8a5a 100%)}
+@media (max-width:800px){
+.gallery-tile.t1{grid-column:span 6;grid-row:span 2}
+.gallery-tile.t2,.gallery-tile.t3,.gallery-tile.t4,.gallery-tile.t5,.gallery-tile.t6,.gallery-tile.t7{grid-column:span 3;grid-row:span 1}
+}
+.gallery-tile::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0,transparent 6px,rgba(255,255,255,.05) 6px,rgba(255,255,255,.05) 7px)}
+
+/* PROMISE CARDS */
+.promises{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:800px){.promises{grid-template-columns:1fr}}
+.promise{padding:36px 28px;border:1px solid var(--line-ink);border-radius:20px;background:rgba(255,255,255,.4);transition:transform .3s,border-color .3s}
+.promise:hover{transform:translateY(-6px);border-color:var(--grass-deep)}
+.promise .icon{width:56px;height:56px;background:var(--ink);color:var(--lime);border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:20px;transition:transform .3s,background .3s}
+.promise:hover .icon{transform:rotate(-8deg) scale(1.1);background:var(--lime);color:var(--ink)}
+.promise h3{font-size:22px;margin-bottom:10px;letter-spacing:-.02em}
+.promise p{font-size:15px;line-height:1.55;opacity:.8}
+
+/* BIG QUOTE */
+.big-quote{padding:120px 0;background:var(--paper);color:var(--ink);text-align:center;position:relative;overflow:hidden}
+.big-quote::before{content:'"';position:absolute;top:-40px;left:50%;transform:translateX(-50%);font-family:'Instrument Serif',serif;font-size:480px;line-height:1;color:var(--lime);opacity:.4;font-style:italic}
+.big-quote .quote-text{position:relative;font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(32px,5vw,56px);line-height:1.2;max-width:880px;margin:0 auto;padding:0 32px;letter-spacing:-.02em}
+.big-quote .quote-author{position:relative;margin-top:32px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--grass-deep);font-weight:700}
+.big-quote .quote-stars{position:relative;color:var(--lime-deep);font-size:20px;letter-spacing:4px;margin-top:16px}
+
+/* BLOG / TIPS */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.posts{grid-template-columns:1fr}}
+.post{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--ink-2);transition:transform .3s,border-color .3s;cursor:pointer}
+.post:hover{transform:translateY(-6px);border-color:var(--lime)}
+.post .post-img{aspect-ratio:16/10;position:relative;overflow:hidden}
+.post .post-img.p1{background:linear-gradient(135deg,#2d7a3e,#7dc88a)}
+.post .post-img.p2{background:linear-gradient(135deg,#3d2f1f,#7a8a5a)}
+.post .post-img.p3{background:linear-gradient(135deg,#1a5028,#4a9c5a)}
+.post .post-img::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0,transparent 8px,rgba(255,255,255,.04) 8px,rgba(255,255,255,.04) 9px)}
+.post .post-img .badge{position:absolute;top:16px;left:16px;background:var(--lime);color:var(--ink);padding:6px 12px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;z-index:1}
+.post .post-body{padding:28px}
+.post .meta{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+.post h3{font-size:22px;margin-bottom:12px;letter-spacing:-.02em;line-height:1.2}
+.post p{font-size:14px;line-height:1.55;opacity:.75;margin-bottom:16px}
+.post .read-more{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);font-weight:700}
+
+/* SEASONAL CALENDAR */
+.calendar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-ink);border:1px solid var(--line-ink);border-radius:20px;overflow:hidden}
+@media (max-width:700px){.calendar{grid-template-columns:1fr 1fr}}
+.cal-cell{background:var(--paper);padding:32px 24px;position:relative;transition:background .3s,color .3s}
+.cal-cell:hover{background:var(--ink);color:var(--paper)}
+.cal-cell:hover .cal-month{color:var(--lime)}
+.cal-cell .cal-season{font-family:'Instrument Serif',serif;font-style:italic;font-size:48px;line-height:1;color:var(--grass-deep);margin-bottom:8px;transition:color .3s}
+.cal-cell:hover .cal-season{color:var(--lime)}
+.cal-cell .cal-month{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.6;margin-bottom:16px}
+.cal-cell h4{font-size:18px;margin-bottom:10px;letter-spacing:-.02em;font-weight:800}
+.cal-cell ul{list-style:none}
+.cal-cell ul li{padding:6px 0;font-size:13px;opacity:.75;border-top:1px solid var(--line-ink)}
+.cal-cell:hover ul li{border-color:var(--line)}
+
+/* TEAM */
+.team-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:800px){.team-row{grid-template-columns:1fr}}
+.team-card{padding:0;border-radius:20px;overflow:hidden;background:var(--ink-3);border:1px solid var(--line)}
+.team-card .photo{aspect-ratio:1;position:relative;overflow:hidden}
+.team-card .photo.p1{background:linear-gradient(135deg,#2d7a3e,#1a5028)}
+.team-card .photo.p2{background:linear-gradient(135deg,#3d2f1f,#5a6444)}
+.team-card .photo.p3{background:linear-gradient(135deg,#1a5028,#3d6f4a)}
+.team-card .photo .initials{position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:800;color:rgba(244,241,232,.15);letter-spacing:-.05em}
+.team-card .info{padding:24px}
+.team-card .info .role{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin-bottom:6px}
+.team-card .info h4{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.team-card .info p{font-size:14px;opacity:.7;line-height:1.55}
+
+/* GUARANTEE BANNER */
+.guarantee{padding:80px 0;background:var(--ink);position:relative;overflow:hidden}
+.guarantee-inner{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:0 32px}
+@media (max-width:800px){.guarantee-inner{grid-template-columns:1fr;text-align:center;gap:24px}}
+.guarantee-seal{width:140px;height:140px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(-6deg);box-shadow:0 16px 40px rgba(197,255,61,.3);animation:float 5s ease-in-out infinite;flex-shrink:0}
+@media (max-width:800px){.guarantee-seal{margin:0 auto}}
+.guarantee-seal .top{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.guarantee-seal .big{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:2px 0}
+.guarantee-seal .bot{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.guarantee-text h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.03em;margin-bottom:12px}
+.guarantee-text p{font-size:17px;opacity:.75;line-height:1.55;max-width:520px}
+
+
+.chat-stack{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+
+/* Phone call button */
+.call-fab{width:56px;height:56px;border-radius:50%;background:var(--paper);color:var(--ink);border:none;display:grid;place-items:center;cursor:pointer;font-size:24px;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s;text-decoration:none;position:relative;animation:callPulse 2.6s ease-in-out infinite}
+.call-fab::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--paper);opacity:0;animation:callRing 2.6s ease-out infinite}
+.call-fab:hover{transform:scale(1.1) rotate(-12deg);box-shadow:0 12px 32px rgba(244,241,232,.4)}
+@keyframes callPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes callRing{0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.6)}}
+.call-fab .tooltip{position:absolute;right:70px;top:50%;transform:translateY(-50%) translateX(8px);background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.call-fab .tooltip::after{content:'';position:absolute;right:-5px;top:50%;transform:translateY(-50%) rotate(45deg);width:10px;height:10px;background:var(--ink)}
+.call-fab:hover .tooltip{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* Chat trigger button */
+.chat-fab{width:64px;height:64px;border-radius:50%;background:var(--lime);color:var(--ink);border:none;display:grid;place-items:center;cursor:pointer;font-size:28px;box-shadow:0 12px 32px rgba(197,255,61,.4);transition:transform .25s,box-shadow .25s;position:relative;animation:chatBob 3s ease-in-out infinite}
+@keyframes chatBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.chat-fab::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--lime);opacity:0;animation:chatRing 2.2s ease-out infinite}
+@keyframes chatRing{0%{opacity:.8;transform:scale(.9)}80%,100%{opacity:0;transform:scale(1.5)}}
+.chat-fab:hover{transform:scale(1.12);box-shadow:0 16px 40px rgba(197,255,61,.6);animation:none}
+.chat-fab:active{transform:scale(.95)}
+
+/* Notification badge */
+.chat-notif{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff3d3d;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 6px;border:2px solid var(--ink);box-shadow:0 4px 12px rgba(255,61,61,.5);animation:notifPop .4s ease-out, notifPulse 1.6s ease-in-out infinite .4s}
+@keyframes notifPop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes notifPulse{0%,100%{box-shadow:0 4px 12px rgba(255,61,61,.5),0 0 0 0 rgba(255,61,61,.6)}50%{box-shadow:0 4px 12px rgba(255,61,61,.5),0 0 0 8px rgba(255,61,61,0)}}
+
+/* Preview bubble teaser */
+.chat-teaser{background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:18px 18px 4px 18px;font-size:14px;font-weight:500;max-width:240px;box-shadow:0 12px 32px rgba(0,0,0,.25);animation:teaserSlide .6s ease-out backwards;cursor:pointer;line-height:1.4;position:relative}
+.chat-teaser::before{content:'';position:absolute;top:8px;left:-6px;width:10px;height:10px;background:var(--lime);border-radius:50%;border:2px solid var(--paper)}
+.chat-teaser .teaser-name{font-size:11px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--grass-deep);margin-bottom:4px;font-weight:700}
+.chat-teaser .teaser-close{position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.1);border:none;cursor:pointer;font-size:11px;display:grid;place-items:center;color:var(--ink)}
+.chat-teaser:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+@keyframes teaserSlide{0%{opacity:0;transform:translateX(20px) scale(.9)}100%{opacity:1;transform:translateX(0) scale(1)}}
+.chat-teaser.hidden{display:none}
+
+/* Chat panel */
+.chat-panel{position:fixed;bottom:24px;right:24px;width:380px;max-width:calc(100vw - 32px);height:560px;max-height:calc(100vh - 48px);background:var(--ink);color:var(--paper);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.5);z-index:201;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line);animation:panelOpen .35s cubic-bezier(.34,1.56,.64,1)}
+.chat-panel.open{display:flex}
+@keyframes panelOpen{0%{opacity:0;transform:translateY(20px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+.chat-header{padding:18px 20px;background:linear-gradient(135deg,var(--ink-2),var(--ink));border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;position:relative}
+.chat-avatar{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:16px;position:relative;flex-shrink:0}
+.chat-avatar::after{content:'';position:absolute;bottom:0;right:0;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--ink-2);animation:onlinePulse 2s ease-in-out infinite}
+@keyframes onlinePulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+.chat-header-info{flex:1;min-width:0}
+.chat-header-info .name{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.chat-header-info .status{font-size:12px;color:#22c55e;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:6px}
+.chat-header-info .status::before{content:'●';font-size:10px}
+.chat-close{width:32px;height:32px;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--paper);cursor:pointer;display:grid;place-items:center;font-size:14px;transition:background .2s}
+.chat-close:hover{background:var(--line)}
+
+.chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--ink);scroll-behavior:smooth}
+.chat-body::-webkit-scrollbar{width:6px}
+.chat-body::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+
+.chat-msg{max-width:80%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45;animation:msgIn .35s ease-out}
+@keyframes msgIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:translateY(0)}}
+.chat-msg.bot{background:var(--ink-3);color:var(--paper);border-radius:16px 16px 16px 4px;align-self:flex-start}
+.chat-msg.user{background:var(--lime);color:var(--ink);border-radius:16px 16px 4px 16px;align-self:flex-end;font-weight:500}
+.chat-msg .time{display:block;font-size:10px;opacity:.5;margin-top:4px;font-family:'JetBrains Mono',monospace}
+
+.chat-typing{align-self:flex-start;background:var(--ink-3);padding:14px 18px;border-radius:16px 16px 16px 4px;display:flex;gap:4px}
+.chat-typing span{width:7px;height:7px;border-radius:50%;background:var(--paper);opacity:.5;animation:typingBounce 1.2s ease-in-out infinite}
+.chat-typing span:nth-child(2){animation-delay:.15s}
+.chat-typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 12px}
+.chat-quick button{background:transparent;color:var(--lime);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
+.chat-quick button:hover{background:rgba(197,255,61,.1);transform:translateY(-2px)}
+
+.chat-input-wrap{padding:14px 16px;border-top:1px solid var(--line);background:var(--ink-2);display:flex;gap:8px;align-items:center}
+.chat-input{flex:1;background:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:10px 16px;color:var(--paper);font-family:inherit;font-size:14px;outline:none;transition:border-color .2s}
+.chat-input:focus{border-color:var(--lime)}
+.chat-input::placeholder{color:rgba(244,241,232,.4)}
+.chat-send{width:40px;height:40px;border-radius:50%;background:var(--lime);color:var(--ink);border:none;cursor:pointer;display:grid;place-items:center;font-size:18px;font-weight:800;transition:transform .2s,box-shadow .2s}
+.chat-send:hover{transform:scale(1.1) rotate(-15deg);box-shadow:0 6px 20px rgba(197,255,61,.5)}
+.chat-send:active{transform:scale(.95)}
+
+.chat-footer{padding:8px 16px;text-align:center;font-size:10px;font-family:'JetBrains Mono',monospace;color:rgba(244,241,232,.4);background:var(--ink-2);border-top:1px solid var(--line);letter-spacing:.05em}
+
+/* Mobile chat */
+@media (max-width:600px){
+  .chat-stack{bottom:16px;right:16px;gap:10px}
+  .call-fab{width:48px;height:48px;font-size:20px}
+  .chat-fab{width:56px;height:56px;font-size:24px}
+  .chat-teaser{max-width:200px;font-size:13px;padding:12px 14px}
+  .chat-panel{bottom:0;right:0;left:0;width:100%;max-width:100%;height:80vh;border-radius:24px 24px 0 0}
+}
+
+/* When panel open, hide stack */
+.chat-stack.hidden{display:none}
+</style>
+</head>
+<body>
+
+<!-- ============= NAV ============= -->
+<nav class="nav">
+  <a class="nav-brand" data-page="home">
+    <span class="nav-brand-mark">SC</span>
+    <span class="nav-brand-text">SEAWEED&nbsp;CUTZ</span>
+  </a>
+  <ul class="nav-links">
+    <li><a data-page="home" class="active">Home</a></li>
+    <li><a data-page="services">Services</a></li>
+    <li><a data-page="about">About</a></li>
+    <li><a data-page="contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" data-page="contact">Free Estimate →</button>
+  <button class="nav-toggle" aria-label="Menu">☰</button>
+</nav>
+
+<main>
+
+<!-- ============================================ HOME ============================================ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-bg"></div>
+    <div class="price-badge">
+      <div>
+        <div class="small">Starting at</div>
+        <div class="big">$60</div>
+        <div class="med">A MOW</div>
+        <div class="small" style="margin-top:6px;opacity:.7">Edging&nbsp;+&nbsp;Weeds incl.</div>
+      </div>
+    </div>
+    <div class="container hero-inner">
+      <div class="reveal"><div class="eyebrow">Metro East · Est. Crew</div></div>
+      <h1 class="h-display reveal delay-1">A beautiful<br>lawn. <span class="accent">every</span><br>single&nbsp;time.</h1>
+      <p class="hero-sub reveal delay-2">Professional. Reliable. Clean cuts. We mow, edge, blow, and treat your yard like the curb-appeal asset it is — without the hassle of chasing down a crew.</p>
+      <div class="hero-cta-row reveal delay-3">
+        <button class="btn btn-primary" data-page="contact">Get a Free Estimate →</button>
+        <a href="tel:+16187228713" class="btn btn-ghost">📞 (618) 722-8713</a>
+      </div>
+      <div class="hero-meta reveal delay-4">
+        <div class="hero-meta-item"><div class="num">$60</div><div class="lbl">Standard Mow</div></div>
+        <div class="hero-meta-item"><div class="num">8+</div><div class="lbl">Services Offered</div></div>
+        <div class="hero-meta-item"><div class="num">100%</div><div class="lbl">Free Estimates</div></div>
+        <div class="hero-meta-item"><div class="num">7d</div><div class="lbl">Quick Turnaround</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>MOWING</span><span class="dot">●</span><span>EDGING</span><span class="dot">●</span><span>WEED CONTROL</span><span class="dot">●</span><span>BLOWING</span><span class="dot">●</span><span>BUSH TRIMMING</span><span class="dot">●</span><span>PATIO WORK</span><span class="dot">●</span><span>RETAINING WALLS</span><span class="dot">●</span><span>CLEAN-UP</span><span class="dot">●</span>
+      <span>MOWING</span><span class="dot">●</span><span>EDGING</span><span class="dot">●</span><span>WEED CONTROL</span><span class="dot">●</span><span>BLOWING</span><span class="dot">●</span><span>BUSH TRIMMING</span><span class="dot">●</span><span>PATIO WORK</span><span class="dot">●</span><span>RETAINING WALLS</span><span class="dot">●</span><span>CLEAN-UP</span><span class="dot">●</span>
+    </div>
+  </div>
+
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">What we do</div>
+          <h2 class="h-section">Full-service lawn care.<br><span class="serif">No corners cut.</span></h2>
+        </div>
+        <p class="lead">From weekly mows to retaining walls, we handle the whole exterior so your property looks dialed-in year-round. Custom add-ons available — just ask.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service reveal"><div class="service-num">01</div><div class="service-icon">✂</div><h3>Mowing</h3><p>Sharp blades, clean lines, perfectly striped — every visit. The $60 standard mow.</p></div>
+        <div class="service reveal delay-1"><div class="service-num">02</div><div class="service-icon">⌐</div><h3>Edging</h3><p>Crisp borders along walks, beds, and drives. The detail that makes a lawn look pro.</p></div>
+        <div class="service reveal delay-2"><div class="service-num">03</div><div class="service-icon">✦</div><h3>Weed Control</h3><p>Targeted treatments and pulls so unwanted growth doesn't take over the lawn or beds.</p></div>
+        <div class="service reveal delay-3"><div class="service-num">04</div><div class="service-icon">≈</div><h3>Blowing</h3><p>Driveways, walks, and patios cleared. We leave the property cleaner than we found it.</p></div>
+        <div class="service reveal"><div class="service-num">05</div><div class="service-icon">♦</div><h3>Bush Trimming</h3><p>Shaped, healthy, and proportional. Goodbye overgrown hedges and surprise sprouts.</p></div>
+        <div class="service reveal delay-1"><div class="service-num">06</div><div class="service-icon">▣</div><h3>Patio Work</h3><p>Cleaning, edging, and outdoor surface care so your hangout space stays guest-ready.</p></div>
+        <div class="service reveal delay-2"><div class="service-num">07</div><div class="service-icon">▤</div><h3>Retaining Walls</h3><p>Functional, clean-built walls for grade changes, garden borders, and curb-appeal upgrades.</p></div>
+        <div class="service reveal delay-3"><div class="service-num">08</div><div class="service-icon">✕</div><h3>Clean-Up</h3><p>Spring & fall cleanouts, leaves, debris, storm aftermath — we handle the heavy lifting.</p></div>
+      </div>
+      <div style="text-align:center;margin-top:48px" class="reveal">
+        <button class="btn btn-dark" data-page="services">See full service list →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Word of mouth</div><h2 class="h-section">Neighbors talking.<br><span class="serif">In a good way.</span></h2></div>
+        <p class="lead">Real reviews from real properties around the Metro East.</p>
+      </div>
+      <div class="testimonials">
+        <div class="testimonial reveal"><div class="stars">★★★★★</div><p>"Showed up exactly when they said they would. Yard looked better than it has in years."</p><div class="author">— M. Reyes · Belleville</div></div>
+        <div class="testimonial reveal delay-1"><div class="stars">★★★★★</div><p>"Edging is unreal. My HOA neighbor literally asked who I use. That's a first."</p><div class="author">— Dana K. · O'Fallon</div></div>
+        <div class="testimonial reveal delay-2"><div class="stars">★★★★★</div><p>"Built a small retaining wall behind the patio. Solid work, fair quote, no surprises."</p><div class="author">— J. Mitchell · Edwardsville</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">See the difference</div><h2 class="h-section">Drag to compare.<br><span class="serif">Watch the glow-up.</span></h2></div>
+        <p class="lead">Same lawn. Two visits apart. Slide the handle to see what one Seaweed Cutz appointment can do.</p>
+      </div>
+      <div class="ba-slider reveal" id="ba-slider">
+        <div class="ba-img ba-before"></div>
+        <div class="ba-img ba-after" id="ba-after"></div>
+        <div class="ba-label before">Before</div>
+        <div class="ba-label after">After</div>
+        <div class="ba-handle" id="ba-handle"></div>
+        <input type="range" min="0" max="100" value="50" class="ba-input" id="ba-input">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">By the numbers</div><h2 class="h-section">Receipts.</h2></div>
+        <p class="lead">Real numbers from real lawns across the Metro East.</p>
+      </div>
+      <div class="stats-bar reveal">
+        <div class="stat-cell">
+          <div class="num" data-count="500">0<span class="small">+</span></div>
+          <div class="lbl">Lawns mowed</div>
+          <div class="desc">And counting every week.</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num" data-count="98">0<span class="small">%</span></div>
+          <div class="lbl">On-time rate</div>
+          <div class="desc">If we're late, we'll tell you why.</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num" data-count="4.9">0</div>
+          <div class="lbl">Average rating</div>
+          <div class="desc">Based on customer reviews.</div>
+        </div>
+        <div class="stat-cell">
+          <div class="num" data-count="24">0<span class="small">hr</span></div>
+          <div class="lbl">Quote turnaround</div>
+          <div class="desc">Most quotes back same day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- US vs THEM -->
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Why us</div><h2 class="h-section">The other guy<br><span class="serif">vs. us.</span></h2></div>
+        <p class="lead">Lawn care is full of no-shows and surprise charges. Here's why our customers stay.</p>
+      </div>
+      <div class="vs-grid">
+        <div class="vs-card them reveal">
+          <h3>The other guy</h3>
+          <ul class="vs-list">
+            <li><span class="mark">✕</span><span>Doesn't pick up the phone half the time</span></li>
+            <li><span class="mark">✕</span><span>"It'll be $50… plus edging, plus weeds, plus blowing"</span></li>
+            <li><span class="mark">✕</span><span>Skips weeks during the busy season</span></li>
+            <li><span class="mark">✕</span><span>Leaves grass on the driveway and walks</span></li>
+            <li><span class="mark">✕</span><span>Disappears when something needs fixing</span></li>
+            <li><span class="mark">✕</span><span>"Estimate fee is $25"</span></li>
+          </ul>
+        </div>
+        <div class="vs-card us reveal delay-1">
+          <h3>Seaweed Cutz</h3>
+          <ul class="vs-list">
+            <li><span class="mark">✓</span><span>Same-day reply on calls and texts</span></li>
+            <li><span class="mark">✓</span><span>$60 flat — edging & weeds included, period</span></li>
+            <li><span class="mark">✓</span><span>Reliable weekly schedule, every season</span></li>
+            <li><span class="mark">✓</span><span>Blow-down on every job — no exceptions</span></li>
+            <li><span class="mark">✓</span><span>If it's not right, we make it right</span></li>
+            <li><span class="mark">✓</span><span>Free estimates. Always.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Recent work</div><h2 class="h-section">The gallery.</h2></div>
+        <p class="lead">A look at what's possible when the right crew handles your yard week after week.</p>
+      </div>
+      <div class="gallery reveal">
+        <div class="gallery-tile t1"><span class="tag">Weekly Mow · Edwardsville</span></div>
+        <div class="gallery-tile t2"><span class="tag">Retaining Wall</span></div>
+        <div class="gallery-tile t3"><span class="tag">Hedge Trim</span></div>
+        <div class="gallery-tile t4"><span class="tag">Spring Cleanup</span></div>
+        <div class="gallery-tile t5"><span class="tag">Patio Refresh · O'Fallon</span></div>
+        <div class="gallery-tile t6"><span class="tag">Edging Detail</span></div>
+        <div class="gallery-tile t7"><span class="tag">Fall Cleanout</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG QUOTE -->
+  <section class="big-quote">
+    <p class="quote-text reveal">"Honestly the most reliable lawn guys I've ever hired. The yard always looks like they're prepping it for a magazine shoot."</p>
+    <div class="quote-stars reveal delay-1">★ ★ ★ ★ ★</div>
+    <div class="quote-author reveal delay-2">— Sarah T. · Glen Carbon, IL</div>
+  </section>
+
+  <!-- PROMISES -->
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Our promise</div><h2 class="h-section">Three things we<br>guarantee, always.</h2></div>
+        <p class="lead">If we ever miss on any of these, you can hold us to it.</p>
+      </div>
+      <div class="promises">
+        <div class="promise reveal">
+          <div class="icon">⏱</div>
+          <h3>On-time, every time</h3>
+          <p>If we book Tuesday, we're there Tuesday. We text ahead if anything ever changes — no ghost showings.</p>
+        </div>
+        <div class="promise reveal delay-1">
+          <div class="icon">$</div>
+          <h3>The price we quote</h3>
+          <p>Whatever number we say up front is the number on the invoice. No surprise fees, no creep, no "actually it's…"</p>
+        </div>
+        <div class="promise reveal delay-2">
+          <div class="icon">✓</div>
+          <h3>Make it right</h3>
+          <p>Something off? Tell us. We come back and fix it. That's the whole policy — short, honest, no fine print.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASONAL CALENDAR -->
+  <section class="section-paper" style="padding-top:0">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Year-round care</div><h2 class="h-section">Your lawn,<br><span class="serif">every season.</span></h2></div>
+        <p class="lead">What we focus on through the year so your yard never falls behind.</p>
+      </div>
+      <div class="calendar">
+        <div class="cal-cell reveal">
+          <div class="cal-season">Spring</div>
+          <div class="cal-month">Mar — May</div>
+          <h4>Wake-up phase</h4>
+          <ul>
+            <li>Spring cleanup</li>
+            <li>First mows of the year</li>
+            <li>Pre-emergent weed care</li>
+            <li>Edge & bed reset</li>
+          </ul>
+        </div>
+        <div class="cal-cell reveal delay-1">
+          <div class="cal-season">Summer</div>
+          <div class="cal-month">Jun — Aug</div>
+          <h4>Peak growth</h4>
+          <ul>
+            <li>Weekly mowing</li>
+            <li>Bush & hedge trims</li>
+            <li>Patio surface care</li>
+            <li>Heat-stress checks</li>
+          </ul>
+        </div>
+        <div class="cal-cell reveal delay-2">
+          <div class="cal-season">Fall</div>
+          <div class="cal-month">Sep — Nov</div>
+          <h4>Wind-down</h4>
+          <ul>
+            <li>Leaf cleanup</li>
+            <li>Final mows</li>
+            <li>Last-of-year edging</li>
+            <li>Property prep</li>
+          </ul>
+        </div>
+        <div class="cal-cell reveal delay-3">
+          <div class="cal-season">Winter</div>
+          <div class="cal-month">Dec — Feb</div>
+          <h4>Project season</h4>
+          <ul>
+            <li>Retaining wall builds</li>
+            <li>Hardscape projects</li>
+            <li>Spring planning</li>
+            <li>Storm cleanups</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section class="guarantee">
+    <div class="guarantee-inner reveal">
+      <div class="guarantee-seal">
+        <div>
+          <div class="top">100%</div>
+          <div class="big">FREE</div>
+          <div class="bot">Estimates</div>
+        </div>
+      </div>
+      <div class="guarantee-text">
+        <h2>Zero risk to find out.</h2>
+        <p>Every estimate is free, no obligation. Get a quote, take your time, decide on your terms. We'll never pressure you — and the price we send is the price you pay.</p>
+      </div>
+      <button class="btn btn-primary" data-page="contact" style="white-space:nowrap">Get yours →</button>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="container">
+      <div class="cta-strip-inner">
+        <div class="reveal">
+          <h2>Ready for a beautiful<br>lawn? Let's go.</h2>
+          <p style="font-size:18px;margin-top:16px;max-width:540px;opacity:.85">Free estimates. Fast turnaround. Custom add-on services available.</p>
+        </div>
+        <div class="cta-strip-actions reveal delay-1">
+          <a href="tel:+16187228713" class="phone-big">+1 (618) 722-8713</a>
+          <button class="btn btn-dark" data-page="contact">Request Estimate →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============================================ SERVICES ============================================ -->
+<div class="page" id="page-services">
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div class="breadcrumb reveal">Home / Services</div>
+      <h1 class="reveal delay-1">Everything<br>your <span class="accent">yard</span><br>needs.</h1>
+      <p class="reveal delay-2" style="margin-top:32px;max-width:620px;font-size:19px;opacity:.8;line-height:1.55">From the standard $60 mow to custom retaining walls, we handle the whole exterior. Pricing is transparent, scheduling is flexible, and every job ends with a clean blow-down.</p>
+    </div>
+  </section>
+
+  <section class="section-paper" style="padding-top:80px">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Headline Pricing</div><h2 class="h-section">The $60 mow.<br><span class="serif">It's a real deal.</span></h2></div>
+        <p class="lead">One flat price covers the standard mow plus the two things most competitors charge extra for: edging and weed maintenance.</p>
+      </div>
+
+      <div class="reveal price-feature">
+        <div>
+          <div class="eyebrow">The Standard Mow</div>
+          <div class="price-big">
+            <span class="dollar">$</span><span class="num">60</span><span class="per">/ mow</span>
+          </div>
+          <p style="font-size:17px;opacity:.8;line-height:1.55;max-width:380px">Most lawns. Most weeks. The dependable cut your property deserves.</p>
+        </div>
+        <div>
+          <h3 style="font-size:14px;font-family:'JetBrains Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin-bottom:18px">Included every visit</h3>
+          <ul>
+            <li>✓ Full mow with sharp blades</li>
+            <li>✓ Edging along walks & beds</li>
+            <li>✓ Weed maintenance</li>
+            <li>✓ Blow-down clean finish</li>
+            <li>✓ Reliable scheduling</li>
+          </ul>
+          <button class="btn btn-primary" data-page="contact" style="margin-top:28px">Lock in your price →</button>
+        </div>
+      </div>
+      <p style="margin-top:24px;font-size:14px;opacity:.6;font-family:'JetBrains Mono',monospace">* Final pricing depends on lot size & condition. Free estimates always.</p>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">All Services</div><h2 class="h-section">The full menu.</h2></div>
+        <p class="lead">Mix, match, or schedule one-offs. Custom add-ons available — just ask.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service reveal"><div class="service-num">01 / Routine</div><div class="service-icon">✂</div><h3>Weekly Mowing</h3><p>Clean stripes, sharp blades, consistent height. The foundation of a great-looking yard.</p></div>
+        <div class="service reveal delay-1"><div class="service-num">02 / Routine</div><div class="service-icon">⌐</div><h3>Edging</h3><p>Crisp definition along driveways, walks, beds, and curbs. Included with every standard mow.</p></div>
+        <div class="service reveal delay-2"><div class="service-num">03 / Routine</div><div class="service-icon">✦</div><h3>Weed Control & Pulling</h3><p>Targeted treatments and manual pulls. Keeps the lawn and beds clean — included with mows.</p></div>
+        <div class="service reveal delay-3"><div class="service-num">04 / Routine</div><div class="service-icon">≈</div><h3>Blowing & Cleanup</h3><p>Driveway, sidewalks, and patio cleared at the end of every visit. No grass tracked anywhere.</p></div>
+        <div class="service reveal"><div class="service-num">05 / Add-On</div><div class="service-icon">♦</div><h3>Bush & Hedge Trimming</h3><p>Reshape overgrown shrubs, hedges, and ornamentals. Healthier plants, cleaner lines.</p></div>
+        <div class="service reveal delay-1"><div class="service-num">06 / Add-On</div><div class="service-icon">▣</div><h3>Patio Work</h3><p>Surface cleaning, edging, weed removal between pavers, and outdoor space refresh.</p></div>
+        <div class="service reveal delay-2"><div class="service-num">07 / Project</div><div class="service-icon">▤</div><h3>Retaining Walls</h3><p>Custom-built walls for grade changes, garden borders, and major curb-appeal upgrades.</p></div>
+        <div class="service reveal delay-3"><div class="service-num">08 / Seasonal</div><div class="service-icon">✕</div><h3>Spring & Fall Clean-Up</h3><p>Leaves, debris, post-storm pickup, and deep cleanouts to reset the yard between seasons.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">How it works</div><h2 class="h-section">Four steps.<br><span class="serif">No runaround.</span></h2></div>
+        <p class="lead">From first call to first cut — usually within a week.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">01</div><h4>Reach out</h4><p>Call, text, or fill out the estimate form with a few details about your property.</p></div>
+        <div class="step reveal delay-1"><div class="step-num">02</div><h4>Quick walkthrough</h4><p>We swing by (or pull up the lot) and quote you a fair, transparent price.</p></div>
+        <div class="step reveal delay-2"><div class="step-num">03</div><h4>Schedule the cut</h4><p>Pick a one-off or weekly slot. We confirm the day and the time window.</p></div>
+        <div class="step reveal delay-3"><div class="step-num">04</div><h4>We show up</h4><p>Mow, edge, treat, blow down. Yard looks dialed-in. You go on with your day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="container">
+      <div class="cta-strip-inner">
+        <div class="reveal"><h2>Free estimates.<br>Always.</h2><p style="font-size:18px;margin-top:16px;max-width:540px;opacity:.85">No quote fees. No surprise charges. Just an honest price for an honest cut.</p></div>
+        <div class="cta-strip-actions reveal delay-1">
+          <a href="tel:+16187228713" class="phone-big">+1 (618) 722-8713</a>
+          <button class="btn btn-dark" data-page="contact">Request Estimate →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================ ABOUT ============================================ -->
+<div class="page" id="page-about">
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div class="breadcrumb reveal">Home / About</div>
+      <h1 class="reveal delay-1">Local crew.<br><span class="accent">Sharp</span> blades.</h1>
+      <p class="reveal delay-2" style="margin-top:32px;max-width:620px;font-size:19px;opacity:.8;line-height:1.55">We started Seaweed Cutz with a simple goal: be the lawn guy people actually recommend. Show up when we say we will. Do the job right. Leave the property cleaner than we found it.</p>
+    </div>
+  </section>
+
+  <section class="section-paper">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="eyebrow">Our story</div>
+          <h2 class="h-section" style="margin-bottom:32px">Built on follow-through.</h2>
+          <p>Anyone with a mower can call themselves a lawn care company. What's hard is being the crew that picks up the phone, shows up on time, and leaves a yard that the neighbors notice. That's the bar we set for ourselves on day one.</p>
+          <p>We're a Metro East-based outfit serving residential properties with weekly mowing, seasonal cleanups, and project work like retaining walls and patio refreshes. Every job — whether it's a $60 mow or a major install — gets the same level of care.</p>
+          <p>Pricing is transparent. Estimates are free. And if something ever isn't right, we make it right. That's the deal.</p>
+        </div>
+        <div class="reveal delay-1">
+          <div style="background:var(--ink);color:var(--paper);border-radius:24px;padding:40px;position:relative;overflow:hidden">
+            <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:var(--lime);border-radius:50%;opacity:.2;filter:blur(30px)"></div>
+            <div style="position:relative">
+              <div class="eyebrow">By the numbers</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px">
+                <div><div style="font-size:56px;font-weight:800;letter-spacing:-.04em;color:var(--lime);line-height:1">8+</div><div style="font-size:13px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-top:8px">Services offered</div></div>
+                <div><div style="font-size:56px;font-weight:800;letter-spacing:-.04em;color:var(--lime);line-height:1">$60</div><div style="font-size:13px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-top:8px">Standard mow</div></div>
+                <div><div style="font-size:56px;font-weight:800;letter-spacing:-.04em;color:var(--lime);line-height:1">100%</div><div style="font-size:13px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-top:8px">Free estimates</div></div>
+                <div><div style="font-size:36px;font-weight:800;letter-spacing:-.04em;color:var(--lime);line-height:1">★★★★★</div><div style="font-size:13px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-top:14px">Customer rated</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:24px;padding:32px;border:1px solid var(--line-ink);border-radius:24px;background:rgba(255,255,255,.4)">
+            <div class="eyebrow">Service area</div>
+            <p style="font-size:18px;line-height:1.6;margin-top:8px">Proudly serving the Metro East and surrounding communities. Not sure if you're in the area? <a data-page="contact" style="color:var(--grass-deep);font-weight:700;cursor:pointer">Just ask</a> — we'll let you know.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">What we stand for</div><h2 class="h-section">Four rules.<br><span class="serif">Non-negotiable.</span></h2></div>
+        <p class="lead">The principles that keep our customers calling us back week after week.</p>
+      </div>
+      <ul class="values-list">
+        <li class="reveal"><div class="num">— 01</div><div><h3>Show up when we say we will.</h3><p>Reliability isn't a perk, it's the whole job. If we book Tuesday, we're there Tuesday — and we'll let you know if anything ever changes.</p></div></li>
+        <li class="reveal delay-1"><div class="num">— 02</div><div><h3>Clean cuts. Every time.</h3><p>Sharp blades, even height, defined edges, blown-down hardscape. The details add up, and we don't skip them.</p></div></li>
+        <li class="reveal delay-2"><div class="num">— 03</div><div><h3>Transparent pricing.</h3><p>You'll know the price before we start. No mystery upcharges, no "well actually" after the fact. Free estimates, fair quotes.</p></div></li>
+        <li class="reveal delay-3"><div class="num">— 04</div><div><h3>Treat every yard like our own.</h3><p>Whether it's a quick mow or a full retaining wall build, we put the same care into your property that we'd want for ours.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section-paper">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Meet the crew</div><h2 class="h-section">The people<br><span class="serif">on your lawn.</span></h2></div>
+        <p class="lead">Small, dedicated team. Same faces every visit. We know the property, we know the gates, we know which neighbor's dog barks at the mower.</p>
+      </div>
+      <div class="team-row">
+        <div class="team-card reveal">
+          <div class="photo p1"><div class="initials">BS</div></div>
+          <div class="info">
+            <div class="role">Owner / Lead</div>
+            <h4>Brandon Stewart</h4>
+            <p>Started Seaweed Cutz with a single mower and a Saturday afternoon. Now runs the schedule, the quotes, and most of the cuts.</p>
+          </div>
+        </div>
+        <div class="team-card reveal delay-1">
+          <div class="photo p2"><div class="initials">MD</div></div>
+          <div class="info">
+            <div class="role">Crew Lead</div>
+            <h4>Marcus Davis</h4>
+            <p>Edging perfectionist. If your borders look better than your neighbor's, that's probably him. Specializes in patio and detail work.</p>
+          </div>
+        </div>
+        <div class="team-card reveal delay-2">
+          <div class="photo p3"><div class="initials">JR</div></div>
+          <div class="info">
+            <div class="role">Hardscape Lead</div>
+            <h4>Jay Ramirez</h4>
+            <p>Handles the bigger projects — retaining walls, patio refreshes, and anything that needs more than a mower. Quietly meticulous.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG / TIPS -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div><div class="eyebrow">Lawn intel</div><h2 class="h-section">Tips from<br><span class="serif">the field.</span></h2></div>
+        <p class="lead">Quick reads on how to keep your yard looking sharp between visits.</p>
+      </div>
+      <div class="posts">
+        <div class="post reveal">
+          <div class="post-img p1"><span class="badge">Lawn Care 101</span></div>
+          <div class="post-body">
+            <div class="meta">5 min read · Spring</div>
+            <h3>Why you should never cut wet grass</h3>
+            <p>Mowing damp grass tears the blade instead of slicing it cleanly. The result: ragged edges, fungus risk, and a lawn that yellows fast.</p>
+            <div class="read-more">Read more →</div>
+          </div>
+        </div>
+        <div class="post reveal delay-1">
+          <div class="post-img p2"><span class="badge">Pricing</span></div>
+          <div class="post-body">
+            <div class="meta">3 min read · Hiring</div>
+            <h3>What "$60 a mow" actually means</h3>
+            <p>The lawn industry loves to lowball quotes and tack on fees. Here's how to read a quote properly and what should always be included.</p>
+            <div class="read-more">Read more →</div>
+          </div>
+        </div>
+        <div class="post reveal delay-2">
+          <div class="post-img p3"><span class="badge">Curb Appeal</span></div>
+          <div class="post-body">
+            <div class="meta">4 min read · Edging</div>
+            <h3>The detail that separates good lawns from great ones</h3>
+            <p>Spoiler: it's not the stripes. It's the edge. Here's why crisp borders matter more than mowing pattern, and how to get them right.</p>
+            <div class="read-more">Read more →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div class="container">
+      <div class="cta-strip-inner">
+        <div class="reveal"><h2>Want a closer look?<br><span class="serif">Let's talk.</span></h2><p style="font-size:18px;margin-top:16px;max-width:540px;opacity:.85">Free estimates, no pressure. We'll quote your property and you decide.</p></div>
+        <div class="cta-strip-actions reveal delay-1">
+          <a href="tel:+16187228713" class="phone-big">+1 (618) 722-8713</a>
+          <button class="btn btn-dark" data-page="contact">Request Estimate →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================ CONTACT ============================================ -->
+<div class="page" id="page-contact">
+
+  <section class="page-header">
+    <div class="container page-header-inner">
+      <div class="breadcrumb reveal">Home / Contact</div>
+      <h1 class="reveal delay-1">Get a <span class="accent">free</span><br>estimate.</h1>
+      <p class="reveal delay-2" style="margin-top:32px;max-width:620px;font-size:19px;opacity:.8;line-height:1.55">Call, text, or send us a quick note. We'll get back the same day with next-step details and a fair quote on your property.</p>
+    </div>
+  </section>
+
+  <section class="section-paper">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Estimate Request</div>
+          <h2 style="font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:32px">Tell us about<br>your yard.</h2>
+          <form id="estimate-form">
+            <div class="form-row">
+              <div class="form-group"><label for="name">Your name</label><input id="name" type="text" required placeholder="Jane Doe"></div>
+              <div class="form-group"><label for="phone">Phone</label><input id="phone" type="tel" required placeholder="(618) 555-0100"></div>
+            </div>
+            <div class="form-group"><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+            <div class="form-group"><label for="address">Property address</label><input id="address" type="text" required placeholder="Street, City"></div>
+            <div class="form-group"><label for="service">Service interested in</label>
+              <select id="service" required>
+                <option value="">Select a service…</option>
+                <option>Standard $60 mow</option>
+                <option>Weekly mowing schedule</option>
+                <option>Bush / hedge trimming</option>
+                <option>Patio work</option>
+                <option>Retaining wall</option>
+                <option>Spring / fall clean-up</option>
+                <option>Multiple — discuss with me</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="msg">Anything else?</label><textarea id="msg" placeholder="Lot size, gate codes, dogs, particular requests…"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send my request →</button>
+            <p style="margin-top:16px;font-size:13px;opacity:.6;font-family:'JetBrains Mono',monospace;text-align:center">We'll get back to you the same day.</p>
+          </form>
+        </div>
+
+        <div class="reveal delay-1">
+          <div class="contact-info-card">
+            <div class="eyebrow">Reach us directly</div>
+            <h3>Faster than waiting on a form?<br><span class="serif">Just call.</span></h3>
+            <div class="contact-info-item" style="border-top:0;margin-top:8px">
+              <div class="label">Phone / Text</div>
+              <a href="tel:+16187228713" class="val">+1 (618) 722-8713</a>
+            </div>
+            <div class="contact-info-item"><div class="label">Service Area</div><span class="val">Metro East, Illinois</span></div>
+            <div class="contact-info-item"><div class="label">Hours</div><span class="val">Mon–Sat · 7am–7pm</span></div>
+            <div class="contact-info-item"><div class="label">Response Time</div><span class="val">Same business day</span></div>
+            <a href="tel:+16187228713" class="btn btn-primary" style="margin-top:32px;width:100%;justify-content:center">📞 Call now</a>
+          </div>
+          <div style="margin-top:24px;padding:28px;border:1px solid var(--line-ink);border-radius:20px;background:rgba(197,255,61,.08)">
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="font-size:32px;flex-shrink:0">✓</div>
+              <div>
+                <h4 style="font-size:18px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px">No-pressure guarantee</h4>
+                <p style="font-size:14px;line-height:1.55;opacity:.75">Estimates are 100% free with zero obligation. Get a quote, take your time, decide on your terms.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark">
+    <div class="container-narrow">
+      <div class="reveal" style="text-align:center;margin-bottom:60px">
+        <div class="eyebrow" style="justify-content:center;margin:0 auto 20px">Quick answers</div>
+        <h2 class="h-section">Common questions.</h2>
+      </div>
+      <details class="faq-item reveal"><summary>Is the $60 mow really $60?<span>+</span></summary><p>Yes — for most standard residential lots. The price covers the mow, edging, and weed maintenance. Larger or unusually shaped lots may be quoted differently, which is exactly what the free estimate is for.</p></details>
+      <details class="faq-item reveal delay-1"><summary>Do I need to be home for the estimate?<span>+</span></summary><p>Most of the time, no. Send us the address and a couple of details and we can usually quote without scheduling a sit-down. For project work like retaining walls, we'll want to walk it with you in person.</p></details>
+      <details class="faq-item reveal delay-2"><summary>How quickly can you start?<span>+</span></summary><p>Usually within a week, sometimes the same week depending on the schedule. Reach out and we'll let you know the next available slot.</p></details>
+      <details class="faq-item reveal delay-3"><summary>Do you offer weekly or bi-weekly schedules?<span>+</span></summary><p>Both. Weekly during peak growth, bi-weekly if your lawn doesn't need it as often. We'll recommend what makes sense for your yard.</p></details>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ============= FOOTER ============= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="nav-brand" data-page="home" style="margin-bottom:12px">
+          <span class="nav-brand-mark">SC</span>
+          <span class="nav-brand-text">SEAWEED&nbsp;CUTZ</span>
+        </a>
+        <p class="footer-tag">A beautiful lawn. Every time. Serving the Metro East.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a data-page="home">Home</a></li>
+          <li><a data-page="services">Services</a></li>
+          <li><a data-page="about">About</a></li>
+          <li><a data-page="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a data-page="services">Mowing & Edging</a></li>
+          <li><a data-page="services">Weed Control</a></li>
+          <li><a data-page="services">Bush Trimming</a></li>
+          <li><a data-page="services">Retaining Walls</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+16187228713">(618) 722-8713</a></li>
+          <li><a data-page="contact">Request estimate</a></li>
+          <li>Metro East, IL</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Seaweed Cutz. All rights reserved.</span>
+      <span>Professional · Reliable · Clean Cuts</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Page switching
+const pages = document.querySelectorAll('.page');
+const navLinks = document.querySelectorAll('.nav-links a');
+function showPage(name){
+  pages.forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+  navLinks.forEach(a => a.classList.toggle('active', a.dataset.page === name));
+  window.scrollTo({top:0, behavior:'instant'});
+  // Close mobile nav
+  document.querySelector('.nav-links').classList.remove('open');
+  // Re-trigger reveals
+  setTimeout(() => {
+    document.querySelectorAll('.page.active .reveal').forEach(el => {
+      el.classList.remove('in');
+      io.observe(el);
+    });
+  }, 50);
+}
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-page]');
+  if (trigger){
+    e.preventDefault();
+    showPage(trigger.dataset.page);
+  }
+});
+
+// Mobile nav
+document.querySelector('.nav-toggle').addEventListener('click', () => {
+  document.querySelector('.nav-links').classList.toggle('open');
+});
+
+// Reveal observer
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Year
+document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+// Before / After slider
+(function(){
+  const input  = document.getElementById('ba-input');
+  const after  = document.getElementById('ba-after');
+  const handle = document.getElementById('ba-handle');
+  if (!input) return;
+  const update = v => {
+    after.style.clipPath  = `inset(0 0 0 ${v}%)`;
+    handle.style.left     = v + '%';
+  };
+  input.addEventListener('input', e => update(e.target.value));
+  update(50);
+})();
+
+// Count-up stats
+const statObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.count);
+    const decimals = (el.dataset.count.includes('.')) ? 1 : 0;
+    const dur = 1400;
+    const start = performance.now();
+    const suffix = el.querySelector('.small') ? el.querySelector('.small').outerHTML : '';
+    const tick = now => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = (target * eased).toFixed(decimals);
+      el.innerHTML = val + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    statObserver.unobserve(el);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('[data-count]').forEach(el => statObserver.observe(el));
+
+// Form
+document.getElementById('estimate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type=submit]');
+  const orig = btn.textContent;
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ Request received';
+    btn.style.background = '#2d7a3e';
+    btn.style.color = '#f4f1e8';
+    e.target.reset();
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.disabled = false;
+    }, 3500);
+  }, 700);
+});
+</script>
+
+<!-- ============= CHATBOT + CALL FAB ============= -->
+<div class="chat-stack" id="chat-stack">
+  <div class="chat-teaser" id="chat-teaser">
+    <button class="teaser-close" id="teaser-close" aria-label="Close">✕</button>
+    <div class="teaser-name">Brandon · Seaweed Cutz</div>
+    Hey! 👋 Need a quick estimate? I can help right now.
+  </div>
+  <a href="tel:+16187228713" class="call-fab" aria-label="Call us">
+    <span>📞</span>
+    <span class="tooltip">Call (618) 722-8713</span>
+  </a>
+  <button class="chat-fab" id="chat-fab" aria-label="Open chat">
+    💬
+    <span class="chat-notif" id="chat-notif">1</span>
+  </button>
+</div>
+
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Seaweed Cutz">
+  <div class="chat-header">
+    <div class="chat-avatar">SC</div>
+    <div class="chat-header-info">
+      <div class="name">Seaweed Cutz</div>
+      <div class="status">Online · replies in minutes</div>
+    </div>
+    <button class="chat-close" id="chat-close" aria-label="Close chat">✕</button>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="chat-msg bot">
+      Hey! 👋 Welcome to Seaweed Cutz. What can I help you with today?
+      <span class="time">Just now</span>
+    </div>
+  </div>
+  <div class="chat-quick" id="chat-quick">
+    <button data-q="I'd like a free estimate">💰 Free estimate</button>
+    <button data-q="What does the $60 mow include?">✂️ $60 mow info</button>
+    <button data-q="Do you service my area?">📍 Service area</button>
+    <button data-q="How quickly can you start?">⚡ How fast?</button>
+  </div>
+  <div class="chat-input-wrap">
+    <input type="text" class="chat-input" id="chat-input" placeholder="Type a message..." />
+    <button class="chat-send" id="chat-send" aria-label="Send">→</button>
+  </div>
+  <div class="chat-footer">POWERED BY SEAWEED CUTZ · USUALLY REPLIES IN MINUTES</div>
+</div>
+
+<script>
+// ===== CHATBOT =====
+const chatFab    = document.getElementById('chat-fab');
+const chatPanel  = document.getElementById('chat-panel');
+const chatClose  = document.getElementById('chat-close');
+const chatStack  = document.getElementById('chat-stack');
+const chatNotif  = document.getElementById('chat-notif');
+const chatBody   = document.getElementById('chat-body');
+const chatInput  = document.getElementById('chat-input');
+const chatSend   = document.getElementById('chat-send');
+const chatQuick  = document.getElementById('chat-quick');
+const chatTeaser = document.getElementById('chat-teaser');
+const teaserClose= document.getElementById('teaser-close');
+
+// Hide teaser after 12s if untouched
+setTimeout(() => { chatTeaser.classList.add('hidden'); }, 12000);
+teaserClose.addEventListener('click', e => { e.stopPropagation(); chatTeaser.classList.add('hidden'); });
+chatTeaser.addEventListener('click', () => openChat());
+
+function openChat(){
+  chatPanel.classList.add('open');
+  chatStack.classList.add('hidden');
+  chatNotif.style.display = 'none';
+  setTimeout(() => chatInput.focus(), 350);
+}
+function closeChat(){
+  chatPanel.classList.remove('open');
+  chatStack.classList.remove('hidden');
+}
+chatFab.addEventListener('click', openChat);
+chatClose.addEventListener('click', closeChat);
+
+function timeNow(){
+  const d = new Date();
+  return d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
+}
+
+function addMsg(text, who){
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + who;
+  div.innerHTML = text + '<span class="time">' + timeNow() + '</span>';
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+
+function addTyping(){
+  const div = document.createElement('div');
+  div.className = 'chat-typing';
+  div.id = 'typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  chatBody.appendChild(div);
+  chatBody.scrollTop = chatBody.scrollHeight;
+  return div;
+}
+function removeTyping(){
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+const responses = {
+  estimate: "Awesome — estimates are 100% free. 🎯 Easiest way: call/text <b>(618) 722-8713</b>, or fill out the form on our Contact page and we'll get back the same day with a fair price.",
+  price: "The <b>$60 mow</b> includes:<br>✓ Full mow with sharp blades<br>✓ Edging along walks & beds<br>✓ Weed maintenance<br>✓ Blow-down clean finish<br><br>Most standard residential lots qualify. Want a free quote on yours?",
+  area: "We serve the <b>Metro East</b> in Illinois and surrounding communities. 📍 Drop us your address at (618) 722-8713 and we'll confirm right away!",
+  fast: "Usually within a week — sometimes the same week depending on the schedule. ⚡ Reach out and we'll grab the next open slot for you.",
+  hello: "Hey there! 👋 What can I help you with — pricing, scheduling, or something else?",
+  default: "Great question! For specifics like that, the fastest route is to call or text us at <b>(618) 722-8713</b>. We reply within minutes during business hours. 💬"
+};
+
+function botReply(userText){
+  const t = userText.toLowerCase();
+  let key = 'default';
+  if (/estimate|quote|price|cost|how much/.test(t)) key = 'estimate';
+  else if (/\$60|60|mow|include|edging|weed/.test(t)) key = 'price';
+  else if (/area|location|where|service|zip|illinois|metro/.test(t)) key = 'area';
+  else if (/quick|fast|when|start|soon|available|schedule/.test(t)) key = 'fast';
+  else if (/^(hi|hey|hello|yo|sup)/.test(t)) key = 'hello';
+  
+  addTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMsg(responses[key], 'bot');
+  }, 900 + Math.random() * 600);
+}
+
+function sendMessage(text){
+  if (!text.trim()) return;
+  addMsg(text, 'user');
+  chatInput.value = '';
+  setTimeout(() => botReply(text), 300);
+}
+
+chatSend.addEventListener('click', () => sendMessage(chatInput.value));
+chatInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendMessage(chatInput.value);
+});
+
+chatQuick.addEventListener('click', e => {
+  const btn = e.target.closest('button[data-q]');
+  if (btn) sendMessage(btn.dataset.q);
+});
+
+// ===== EXTRA DOPAMINE: subtle haptic-feel scroll progress in nav =====
+(function(){
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--lime),var(--lime-deep));width:0;z-index:101;transition:width .1s;box-shadow:0 0 12px var(--lime)';
+  document.body.appendChild(bar);
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = ((window.scrollY / h) * 100) + '%';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
